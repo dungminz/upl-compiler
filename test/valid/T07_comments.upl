@@ -1,0 +1,7 @@
+begin
+ // one line
+ /* block
+    comment */
+ int value12=1;
+ print(value12);
+end

@@ -1,0 +1,4 @@
+begin
+  int x = 1;
+  bool x = 1;
+end

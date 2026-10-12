@@ -1,0 +1,4 @@
+begin
+ bool flag;
+ int x=flag+1;
+end

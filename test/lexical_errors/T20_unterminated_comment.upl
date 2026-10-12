@@ -1,0 +1,4 @@
+begin
+  int x = 1;
+  /* comment starts here
+end

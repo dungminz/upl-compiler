@@ -1,0 +1,9 @@
+begin
+ int x=1;
+ int y=x+1;
+ bool a;
+ if (x>0) then { int c=1; } else { y=x; x=x+1; }
+ print(y);
+ do { y=y*2; } while(y>1);
+ for (x=0; x>1; x=x+1) { print(x); }
+end
