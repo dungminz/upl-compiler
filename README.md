@@ -32,4 +32,3 @@ for f in test/syntax_errors/*.upl test/lexical_errors/*.upl test/semantic_errors
 2. `Condition` theo CFG là biểu thức so sánh hoặc ID đơn. Bộ kiểm tra ngữ nghĩa yêu cầu điều kiện có kiểu `bool`, `>` và `>=` nhận toán hạng `int`, `==` yêu cầu hai toán hạng cùng kiểu.
 3. Scope: chương trình có scope gốc; mỗi block tạo scope con; biến phải được khai báo trước khi dùng; tên được phép tái sử dụng ở scope con.
 4. Bison error recovery đồng bộ tại câu lệnh hoặc `;`/`}` để có thể báo nhiều lỗi trong một lần chạy. Khi lexer hoặc parser có lỗi, chương trình không chạy phân tích ngữ nghĩa trên AST chưa hoàn chỉnh.
-5. Các test được dựng theo CFG hiện có. Chúng là bộ test triển khai tham khảo, không phải nội dung được trích từ file `UPL_CFG.pdf` (file đó không có trong các tệp đính kèm hiện khả dụng).

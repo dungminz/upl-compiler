@@ -10,4 +10,5 @@ lex.yy.c: $(SRC)/lexer.l parser.tab.h
 	flex -o lex.yy.c $(SRC)/lexer.l
 clean:
 	rm -f upl parser.tab.c parser.tab.h lex.yy.c
+	rm -r upl.dSYM
 .PHONY: all clean
