@@ -1,4 +1,5 @@
 #include "ast.h"
+#include "semantic.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,17 +25,21 @@ int main(int argc, char **argv)
     }
 
     int parse_status = yyparse();
-    if (parse_status == 0 && root && !lexical_errors && !syntax_errors) {
+    int semantic_errors = 0;
+    if (parse_status == 0 && root && !lexical_errors && !syntax_errors)
+        semantic_errors = semantic_check(root);
+    if (parse_status == 0 && root && !lexical_errors && !syntax_errors && !semantic_errors) {
         puts("=== AST ===");
         ast_print(root, 0);
     }
 
     fflush(stdout);
-    printf("\nSummary: %d lexical error(s), %d syntax error(s)\n", lexical_errors, syntax_errors);
+    printf("\nSummary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n",
+           lexical_errors, syntax_errors, semantic_errors);
 
     if (argc == 2) {
         fclose(yyin);
     }
 
-    return (parse_status || lexical_errors || syntax_errors) ? 1 : 0;
+    return (parse_status || lexical_errors || syntax_errors || semantic_errors) ? 1 : 0;
 }

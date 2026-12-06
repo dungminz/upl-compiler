@@ -1,1 +1,7 @@
 data/
+test/
+upl
+upl.dSYM/
+parser.tab.c
+parser.tab.h
+lex.yy.c
