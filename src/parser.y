@@ -6,7 +6,7 @@
 int yylex(void);
 void yyerror(const char *s);
 Node *root;
-int syntax_errors = 0, semantic_errors = 0;
+int syntax_errors = 0;
 static Node *join(Node *a, Node *b)
 {
     if (!a) return b;

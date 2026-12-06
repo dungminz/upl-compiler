@@ -1,4 +1,0 @@
-begin
- int x=y+1;
- print(z);
-end

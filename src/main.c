@@ -27,17 +27,14 @@ int main(int argc, char **argv)
     if (parse_status == 0 && root && !lexical_errors && !syntax_errors) {
         puts("=== AST ===");
         ast_print(root, 0);
-        puts("=== Semantic analysis ===");
-        fflush(stdout);
-        semantic_check(root);
     }
 
     fflush(stdout);
-    printf("\nSummary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n", lexical_errors, syntax_errors, semantic_errors);
+    printf("\nSummary: %d lexical error(s), %d syntax error(s)\n", lexical_errors, syntax_errors);
 
     if (argc == 2) {
         fclose(yyin);
     }
 
-    return (lexical_errors || syntax_errors || semantic_errors) ? 1 : 0;
+    return (parse_status || lexical_errors || syntax_errors) ? 1 : 0;
 }

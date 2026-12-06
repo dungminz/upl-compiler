@@ -20,12 +20,6 @@ typedef enum {
     N_ERROR
 } NodeKind;
 
-typedef enum {
-    TY_UNKNOWN,
-    TY_INT,
-    TY_BOOL
-} Type;
-
 typedef struct Node {
     NodeKind kind;
     char *text;
@@ -37,8 +31,7 @@ Node *node(NodeKind, const char *, int, int, Node *, Node *, Node *, Node *);
 Node *idnode(const char *, int, int);
 Node *intnode(int, int, int);
 void ast_print(Node *, int);
-void semantic_check(Node *);
 
-extern int syntax_errors, semantic_errors;
+extern int syntax_errors;
 
 #endif

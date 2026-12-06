@@ -1,4 +1,0 @@
-begin
- int x;
- bool x;
-end
