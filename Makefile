@@ -1,14 +1,18 @@
 CC=gcc
 CFLAGS=-std=gnu11 -Wall -Wextra -g
-SRC=src
+FRONT=src/frontend
+IR=src/ir
+BUILD=build
+INCLUDES=-I$(BUILD) -I$(FRONT) -I$(IR)
 all: upl
-upl: parser.tab.c lex.yy.c $(SRC)/ast.c $(SRC)/semantic.c $(SRC)/main.c
-	$(CC) $(CFLAGS) -I$(SRC) -o $@ parser.tab.c lex.yy.c $(SRC)/ast.c $(SRC)/semantic.c $(SRC)/main.c
-parser.tab.c parser.tab.h: $(SRC)/parser.y
-	bison -d -o parser.tab.c $(SRC)/parser.y
-lex.yy.c: $(SRC)/lexer.l parser.tab.h
-	flex -o lex.yy.c $(SRC)/lexer.l
+upl: $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c src/main.c $(FRONT)/ast.h $(FRONT)/semantic.h $(IR)/tac.h
+	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c src/main.c
+$(BUILD):
+	mkdir -p $(BUILD)
+$(BUILD)/parser.tab.c $(BUILD)/parser.tab.h: $(FRONT)/parser.y | $(BUILD)
+	bison -d -o $(BUILD)/parser.tab.c $(FRONT)/parser.y
+$(BUILD)/lex.yy.c: $(FRONT)/lexer.l $(BUILD)/parser.tab.h | $(BUILD)
+	flex -o $(BUILD)/lex.yy.c $(FRONT)/lexer.l
 clean:
-	rm -f upl parser.tab.c parser.tab.h lex.yy.c
-	rm -r upl.dSYM
+	rm -rf $(BUILD) upl upl.dSYM
 .PHONY: all clean

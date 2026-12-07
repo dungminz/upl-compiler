@@ -20,10 +20,13 @@ typedef enum {
     N_ERROR
 } NodeKind;
 
+typedef enum { TYPE_BAD = -1, TYPE_INT, TYPE_BOOL } ValueType;
+
 typedef struct Node {
     NodeKind kind;
     char *text;
-    int value, line, col;
+    int value, line, col, symbol_id;
+    ValueType type;
     struct Node *a, *b, *c, *d, *next;
 } Node;
 

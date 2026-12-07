@@ -5,21 +5,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef enum { BAD = -1, INT, BOOL } Type;
-
 typedef struct Symbol {
     const char *name;
-    Type type;
-    int scope, line, col, active;
+    ValueType type;
+    int id, scope, line, col, active;
     struct Symbol *next;
 } Symbol;
 
 static Symbol *symbols;
-static int scope, next_scope, errors;
+static int scope, next_scope, next_symbol, errors;
 
-static const char *type_name(Type type)
+static const char *type_name(ValueType type)
 {
-    return type == INT ? "int" : type == BOOL ? "bool" : "invalid";
+    return type == TYPE_INT ? "int" : type == TYPE_BOOL ? "bool" : "invalid";
 }
 
 static void error(Node *n, const char *fmt, ...)
@@ -40,36 +38,40 @@ static Symbol *lookup(const char *name)
     return NULL;
 }
 
-static Type expression(Node *n)
+static ValueType expression(Node *n)
 {
-    if (!n) return BAD;
-    if (n->kind == N_INT) return INT;
+    if (!n) return TYPE_BAD;
+    if (n->kind == N_INT) return TYPE_INT;
     if (n->kind == N_ID) {
         Symbol *s = lookup(n->text);
-        if (s) return s->type;
+        if (s) {
+            n->symbol_id = s->id;
+            n->type = s->type;
+            return s->type;
+        }
         error(n, "variable '%s' is not declared", n->text);
-        return BAD;
+        return TYPE_BAD;
     }
     if (n->kind == N_BINOP) {
-        Type left = expression(n->a), right = expression(n->b);
-        if (left == BAD || right == BAD) return BAD;
+        ValueType left = expression(n->a), right = expression(n->b);
+        if (left == TYPE_BAD || right == TYPE_BAD) return TYPE_BAD;
         if (strcmp(n->text, "==") == 0) {
-            if (left == right) return BOOL;
+            if (left == right) return TYPE_BOOL;
             error(n, "'==' requires operands of the same type (got %s and %s)",
                   type_name(left), type_name(right));
         } else {
-            if (left == INT && right == INT)
-                return strcmp(n->text, "+") == 0 || strcmp(n->text, "*") == 0 ? INT : BOOL;
+            if (left == TYPE_INT && right == TYPE_INT)
+                return strcmp(n->text, "+") == 0 || strcmp(n->text, "*") == 0 ? TYPE_INT : TYPE_BOOL;
             error(n, "'%s' requires int operands (got %s and %s)",
                   n->text, type_name(left), type_name(right));
         }
     }
-    return BAD;
+    return TYPE_BAD;
 }
 
-static void expect(Node *n, Type actual, Type wanted, const char *where)
+static void expect(Node *n, ValueType actual, ValueType wanted, const char *where)
 {
-    if (actual != BAD && actual != wanted)
+    if (actual != TYPE_BAD && actual != wanted)
         error(n, "%s requires %s (got %s)", where, type_name(wanted), type_name(actual));
 }
 
@@ -92,7 +94,7 @@ static void block(Node *body)
 
 static void statement(Node *n)
 {
-    Type actual;
+    ValueType actual;
     Symbol *s;
     int parent;
     switch (n->kind) {
@@ -104,19 +106,25 @@ static void statement(Node *n)
         } else {
             s = malloc(sizeof(*s));
             if (!s) { fputs("Fatal error: out of memory\n", stderr); exit(EXIT_FAILURE); }
-            *s = (Symbol){n->a->text, strcmp(n->text, "int") == 0 ? INT : BOOL,
-                          scope, n->a->line, n->a->col, 1, symbols};
+            *s = (Symbol){n->a->text, strcmp(n->text, "int") == 0 ? TYPE_INT : TYPE_BOOL,
+                          next_symbol++, scope, n->a->line, n->a->col, 1, symbols};
             symbols = s;
         }
+        n->a->symbol_id = s->id;
+        n->a->type = s->type;
         if (n->b) {
             actual = expression(n->b);
-            expect(n->b, actual, strcmp(n->text, "int") == 0 ? INT : BOOL,
+            expect(n->b, actual, strcmp(n->text, "int") == 0 ? TYPE_INT : TYPE_BOOL,
                    "initializer");
         }
         break;
     case N_ASSIGN:
         s = lookup(n->text);
         if (!s) error(n, "variable '%s' is not declared", n->text);
+        else {
+            n->symbol_id = s->id;
+            n->type = s->type;
+        }
         actual = expression(n->a);
         if (s) expect(n->a, actual, s->type, "assignment");
         break;
@@ -124,19 +132,19 @@ static void statement(Node *n)
         block(n);
         break;
     case N_IF:
-        expect(n->a, expression(n->a), BOOL, "if condition");
+        expect(n->a, expression(n->a), TYPE_BOOL, "if condition");
         block(n->b);
         if (n->c) block(n->c);
         break;
     case N_DOWHILE:
         block(n->a);
-        expect(n->b, expression(n->b), BOOL, "while condition");
+        expect(n->b, expression(n->b), TYPE_BOOL, "while condition");
         break;
     case N_FOR:
         parent = scope;
         scope = ++next_scope;
         if (n->a) statement(n->a);
-        if (n->b) expect(n->b, expression(n->b), BOOL, "for condition");
+        if (n->b) expect(n->b, expression(n->b), TYPE_BOOL, "for condition");
         if (n->c) statement(n->c);
         block(n->d);
         leave_scope(parent);
@@ -158,7 +166,7 @@ static void statements(Node *list)
 int semantic_check(Node *root)
 {
     symbols = NULL;
-    scope = next_scope = errors = 0;
+    scope = next_scope = next_symbol = errors = 0;
     if (root) statements(root->a);
     while (symbols) {
         Symbol *next = symbols->next;

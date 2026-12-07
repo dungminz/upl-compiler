@@ -31,6 +31,8 @@ Node *node(NodeKind k, const char *t, int l, int c,
     n->text = t ? checked_strdup(t) : NULL;
     n->line = l;
     n->col = c;
+    n->symbol_id = -1;
+    n->type = TYPE_BAD;
     n->a = a;
     n->b = b;
     n->c = cc;

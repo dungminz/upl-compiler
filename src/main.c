@@ -1,8 +1,9 @@
 #include "ast.h"
 #include "semantic.h"
+#include "tac.h"
 
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
 extern int yyparse(void);
 extern FILE *yyin;
@@ -11,15 +12,17 @@ extern int lexical_errors;
 
 int main(int argc, char **argv)
 {
-    if (argc > 2) {
-        fprintf(stderr, "Usage: %s [file.upl]\n", argv[0]);
+    int tac_only = argc > 1 && strcmp(argv[1], "--tac") == 0;
+    const char *input = argc > 1 + tac_only ? argv[1 + tac_only] : NULL;
+    if (argc > 2 + tac_only) {
+        fprintf(stderr, "Usage: %s [--tac] [file.upl]\n", argv[0]);
         return 2;
     }
 
-    if (argc == 2) {
-        yyin = fopen(argv[1], "r");
+    if (input) {
+        yyin = fopen(input, "r");
         if (!yyin) {
-            perror(argv[1]);
+            perror(input);
             return 2;
         }
     }
@@ -29,17 +32,22 @@ int main(int argc, char **argv)
     if (parse_status == 0 && root && !lexical_errors && !syntax_errors)
         semantic_errors = semantic_check(root);
     if (parse_status == 0 && root && !lexical_errors && !syntax_errors && !semantic_errors) {
-        puts("=== AST ===");
-        ast_print(root, 0);
+        if (!tac_only) {
+            puts("=== AST ===");
+            ast_print(root, 0);
+            puts("\n=== TAC ===");
+        }
+        Tac tac = tac_generate(root);
+        tac_print(&tac, stdout);
+        tac_free(&tac);
     }
 
     fflush(stdout);
-    printf("\nSummary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n",
-           lexical_errors, syntax_errors, semantic_errors);
+    if (!tac_only || parse_status || lexical_errors || syntax_errors || semantic_errors)
+        fprintf(tac_only ? stderr : stdout,
+                "\nSummary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n",
+                lexical_errors, syntax_errors, semantic_errors);
 
-    if (argc == 2) {
-        fclose(yyin);
-    }
-
+    if (input) fclose(yyin);
     return (parse_status || lexical_errors || syntax_errors || semantic_errors) ? 1 : 0;
 }

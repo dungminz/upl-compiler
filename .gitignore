@@ -1,7 +1,10 @@
 data/
-test/
+docs
+examples
+.DS_Store
 upl
 upl.dSYM/
+build/
 parser.tab.c
 parser.tab.h
 lex.yy.c
