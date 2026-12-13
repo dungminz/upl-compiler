@@ -2,11 +2,12 @@ CC=gcc
 CFLAGS=-std=gnu11 -Wall -Wextra -g
 FRONT=src/frontend
 IR=src/ir
+BACKEND=src/backend
 BUILD=build
-INCLUDES=-I$(BUILD) -I$(FRONT) -I$(IR)
+INCLUDES=-I$(BUILD) -I$(FRONT) -I$(IR) -I$(BACKEND)
 all: upl
-upl: $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c src/main.c $(FRONT)/ast.h $(FRONT)/semantic.h $(IR)/tac.h
-	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c src/main.c
+upl: $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c $(BACKEND)/jasmin.c src/main.c $(FRONT)/ast.h $(FRONT)/semantic.h $(IR)/tac.h $(BACKEND)/jasmin.h
+	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(FRONT)/ast.c $(FRONT)/semantic.c $(IR)/tac.c $(BACKEND)/jasmin.c src/main.c
 $(BUILD):
 	mkdir -p $(BUILD)
 $(BUILD)/parser.tab.c $(BUILD)/parser.tab.h: $(FRONT)/parser.y | $(BUILD)
