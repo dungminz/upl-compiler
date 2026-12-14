@@ -5,6 +5,7 @@ examples
 upl
 upl.dSYM/
 build/
+*.class
 parser.tab.c
 parser.tab.h
 lex.yy.c

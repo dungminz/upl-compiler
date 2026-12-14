@@ -12,6 +12,6 @@ tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 
 make
-./upl --jasmin "$src" > "$tmp"
+./upl "$src" > "$tmp"
 mkdir -p "$out"
 jasmin -d "$out" "$tmp"

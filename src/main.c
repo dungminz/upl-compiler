@@ -4,7 +4,10 @@
 #include "jasmin.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <errno.h>
+#include <sys/stat.h>
 
 extern int yyparse(void);
 extern FILE *yyin;
@@ -13,51 +16,46 @@ extern int lexical_errors;
 
 int main(int argc, char **argv)
 {
-    int frontend = argc > 1 && strcmp(argv[1], "--frontend") == 0;
-    int tac_only = argc > 1 && strcmp(argv[1], "--tac") == 0;
-    int jasmin_only = argc > 1 && strcmp(argv[1], "--jasmin") == 0;
-    int mode = frontend || tac_only || jasmin_only;
-    const char *input = argc > 1 + mode ? argv[1 + mode] : NULL;
-    if (argc > 2 + mode) {
-        fprintf(stderr, "Usage: %s [--frontend | --tac | --jasmin] [file.upl]\n", argv[0]);
+    const char *input = argc > 1 ? argv[1] : NULL;
+    if (argc > 2) {
+        fprintf(stderr, "Usage: %s [file.upl]\n", argv[0]);
+        return 2;
+    }
+    if (input && !(yyin = fopen(input, "r"))) {
+        perror(input);
         return 2;
     }
 
-    if (input) {
-        yyin = fopen(input, "r");
-        if (!yyin) {
-            perror(input);
-            return 2;
-        }
-    }
-
-    int parse_status = yyparse();
-    int semantic_errors = 0;
-    if (parse_status == 0 && root && !lexical_errors && !syntax_errors)
+    int parse_status = yyparse(), semantic_errors = 0, output_status = 0;
+    if (!parse_status && root && !lexical_errors && !syntax_errors)
         semantic_errors = semantic_check(root);
-    int output_status = 0;
-    if (parse_status == 0 && root && !lexical_errors && !syntax_errors && !semantic_errors) {
-        if (frontend) {
-            puts("=== Semantic Analysis: OK ===");
-        } else if (!tac_only && !jasmin_only) {
-            puts("=== AST ===");
-            ast_print(root, 0);
-            puts("\n=== TAC ===");
-        }
-        if (!frontend) {
-            Tac tac = tac_generate(root);
-            if (jasmin_only) output_status = jasmin_write(&tac, stdout) ? 0 : 2;
-            else tac_print(&tac, stdout);
-            tac_free(&tac);
-        }
+    if (!parse_status && root && !lexical_errors && !syntax_errors && !semantic_errors) {
+        Tac tac = tac_generate(root);
+        const char *name = input ? strrchr(input, '/') : NULL;
+        name = name ? name + 1 : input ? input : "UplMain";
+        char *class_name = strdup(name);
+        char *dot = strrchr(class_name, '.');
+        if (dot) *dot = '\0';
+        char *tac_path = malloc(strlen(class_name) + 11), *j_path = malloc(strlen(class_name) + 9);
+        sprintf(tac_path, "build/%s.tac", class_name);
+        sprintf(j_path, "build/%s.j", class_name);
+        if (mkdir("build", 0777) && errno != EEXIST) { perror("build"); output_status = 2; }
+        FILE *tf = output_status ? NULL : fopen(tac_path, "w");
+        FILE *jf = output_status ? NULL : fopen(j_path, "w");
+        if (!output_status && (!tf || !jf)) { perror("build output"); output_status = 2; }
+        else if (!output_status) { tac_print(&tac, tf); output_status = jasmin_write(&tac, jf, class_name) ? 0 : 2; }
+        if (tf) fclose(tf);
+        if (jf) fclose(jf);
+        free(tac_path); free(j_path);
+        if (!output_status && !jasmin_write(&tac, stdout, class_name)) output_status = 2;
+        free(class_name);
+        tac_free(&tac);
     }
 
-    fflush(stdout);
-    if ((!mode) || parse_status || lexical_errors || syntax_errors || semantic_errors)
-        fprintf((tac_only || jasmin_only) ? stderr : stdout,
-                "\nSummary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n",
+    if (parse_status || lexical_errors || syntax_errors || semantic_errors)
+        fprintf(stderr, "Summary: %d lexical error(s), %d syntax error(s), %d semantic error(s)\n",
                 lexical_errors, syntax_errors, semantic_errors);
-
     if (input) fclose(yyin);
-    return output_status ? output_status : (parse_status || lexical_errors || syntax_errors || semantic_errors) ? 1 : 0;
+    return output_status ? output_status :
+           (parse_status || lexical_errors || syntax_errors || semantic_errors) ? 1 : 0;
 }

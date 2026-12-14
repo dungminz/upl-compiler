@@ -16,4 +16,5 @@ $(BUILD)/lex.yy.c: $(FRONT)/lexer.l $(BUILD)/parser.tab.h | $(BUILD)
 	flex -o $(BUILD)/lex.yy.c $(FRONT)/lexer.l
 clean:
 	rm -rf $(BUILD) upl upl.dSYM
+	find . -maxdepth 1 -type f -name '*.class' -delete
 .PHONY: all clean

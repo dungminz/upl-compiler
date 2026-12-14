@@ -13,7 +13,7 @@ static void load(FILE *out, Operand x, int variables)
     else fprintf(out, "    iload %d\n", slot(x, variables));
 }
 
-int jasmin_write(const Tac *tac, FILE *out)
+int jasmin_write(const Tac *tac, FILE *out, const char *class_name)
 {
     int variables = 0, line = 0;
     for (const Quad *q = tac->first; q; q = q->next) {
@@ -25,8 +25,8 @@ int jasmin_write(const Tac *tac, FILE *out)
         fputs("JVM local slot limit exceeded\n", stderr);
         return 0;
     }
-    fputs(".class public UplMain\n.super java/lang/Object\n\n"
-          ".method public static main([Ljava/lang/String;)V\n", out);
+    fprintf(out, ".class public %s\n.super java/lang/Object\n\n"
+                 ".method public static main([Ljava/lang/String;)V\n", class_name);
     fprintf(out, "    .limit stack 2\n    .limit locals %d\n", 1 + variables + tac->next_temp);
 
     for (const Quad *q = tac->first; q; q = q->next, ++line) {

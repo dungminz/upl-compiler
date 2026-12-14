@@ -3,6 +3,6 @@
 
 #include "tac.h"
 
-int jasmin_write(const Tac *tac, FILE *out);
+int jasmin_write(const Tac *tac, FILE *out, const char *class_name);
 
 #endif
