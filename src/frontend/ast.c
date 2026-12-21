@@ -58,25 +58,30 @@ static const char *names[] = {
     "Integer", "Empty", "Error"
 };
 
-void ast_print(Node *n, int depth)
+void ast_write(Node *n, FILE *out, int depth)
 {
     for (; n; n = n->next) {
         for (int i = 0; i < depth; i++) {
-            printf("  ");
+            fputs("  ", out);
         }
 
-        printf("%s", names[n->kind]);
+        fprintf(out, "%s", names[n->kind]);
         if (n->text) {
-            printf("(%s)", n->text);
+            fprintf(out, "(%s)", n->text);
         }
         if (n->kind == N_INT) {
-            printf("(%d)", n->value);
+            fprintf(out, "(%d)", n->value);
         }
-        printf(" @%d:%d\n", n->line, n->col);
+        fprintf(out, " @%d:%d\n", n->line, n->col);
 
-        if (n->a) ast_print(n->a, depth + 1);
-        if (n->b) ast_print(n->b, depth + 1);
-        if (n->c) ast_print(n->c, depth + 1);
-        if (n->d) ast_print(n->d, depth + 1);
+        if (n->a) ast_write(n->a, out, depth + 1);
+        if (n->b) ast_write(n->b, out, depth + 1);
+        if (n->c) ast_write(n->c, out, depth + 1);
+        if (n->d) ast_write(n->d, out, depth + 1);
     }
+}
+
+void ast_print(Node *n, int depth)
+{
+    ast_write(n, stdout, depth);
 }

@@ -33,6 +33,7 @@ typedef struct Node {
 Node *node(NodeKind, const char *, int, int, Node *, Node *, Node *, Node *);
 Node *idnode(const char *, int, int);
 Node *intnode(int, int, int);
+void ast_write(Node *, FILE *, int);
 void ast_print(Node *, int);
 
 extern int syntax_errors;

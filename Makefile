@@ -17,5 +17,5 @@ $(BUILD)/lex.yy.c: $(FRONT)/lexer.l $(BUILD)/parser.tab.h | $(BUILD)
 	flex -o $(BUILD)/lex.yy.c $(FRONT)/lexer.l
 clean:
 	rm -rf $(BUILD) upl upl.dSYM
-	find . -path './examples' -prune -o -type f \( -name '*.class' -o -name '*.tac' -o -name '*.j' -o -name '*.log' \) -exec rm -f {} +
+	find . -path './examples' -prune -o -type f \( -name '*.class' -o -name '*.tac' -o -name '*.j' -o -name '*.log' -o -name '*.ast' \) -exec rm -f {} +
 .PHONY: all clean

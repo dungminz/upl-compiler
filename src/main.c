@@ -178,6 +178,20 @@ static int write_log(const char *input, int failed, int symbols_available,
     return ok;
 }
 
+static int write_ast(const char *input, Node *root)
+{
+    char *path = with_extension(input, ".ast", NULL, NULL);
+    if (!path) return 0;
+    FILE *out = fopen(path, "w");
+    if (!out) { perror(path); free(path); return 0; }
+    ast_write(root, out, 0);
+    int ok = !ferror(out);
+    if (fclose(out)) ok = 0;
+    if (!ok) perror(path);
+    free(path);
+    return ok;
+}
+
 static int compile_default(const char *input, const Tac *tac)
 {
     char *class_name = NULL, *directory = NULL;
@@ -232,9 +246,11 @@ int main(int argc, char **argv)
     }
 
     int parse_error = yyparse();
+    int output_error = 0;
+    if (!parse_error && root && !lexical_errors && !syntax_errors)
+        output_error = !write_ast(input, root);
     int semantic_ran = !parse_error && root && !lexical_errors && !syntax_errors;
     int semantic_errors = semantic_ran ? semantic_check(root) : 0;
-    int output_error = 0;
     int tac_generated = 0;
     Tac generated_tac = {0};
     if (!parse_error && !lexical_errors && !syntax_errors && !semantic_errors) {

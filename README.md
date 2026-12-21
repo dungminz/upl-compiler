@@ -31,6 +31,8 @@ Chương trình nằm trong `begin ... end`. UPL có hai kiểu `int` và `bool`
 
 Ví dụ hoàn chỉnh nằm ở [`examples/control_flow.upl`](examples/control_flow.upl).
 
+Khi biên dịch file UPL hợp lệ về cú pháp, compiler sinh thêm file `.ast` cùng thư mục. File này hiển thị cây cú pháp trừu tượng theo dạng thụt lề; nó được tạo cả khi chương trình có lỗi ngữ nghĩa để tiện kiểm tra cấu trúc đã phân tích.
+
 ## Cấu trúc dự án
 
 | Đường dẫn | Vai trò |
