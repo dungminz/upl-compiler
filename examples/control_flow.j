@@ -1,4 +1,4 @@
-.class public UplMain
+.class public control_flow
 .super java/lang/Object
 
 .method public static main([Ljava/lang/String;)V

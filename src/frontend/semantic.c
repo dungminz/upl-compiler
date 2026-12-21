@@ -1,4 +1,5 @@
 #include "semantic.h"
+#include "diag.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -13,7 +14,7 @@ typedef struct Symbol {
 } Symbol;
 
 static Symbol *symbols;
-static int scope, next_scope, next_symbol, errors;
+static int scope, next_scope, next_symbol, errors, symbol_count;
 
 static const char *type_name(ValueType type)
 {
@@ -24,6 +25,11 @@ static void error(Node *n, const char *fmt, ...)
 {
     va_list args;
     ++errors;
+    char message[1024];
+    va_start(args, fmt);
+    vsnprintf(message, sizeof(message), fmt, args);
+    va_end(args);
+    diag_add("SEM", n->line, "%s", message);
     fprintf(stderr, "Semantic error at %d:%d: ", n->line, n->col);
     va_start(args, fmt);
     vfprintf(stderr, fmt, args);
@@ -109,6 +115,7 @@ static void statement(Node *n)
             *s = (Symbol){n->a->text, strcmp(n->text, "int") == 0 ? TYPE_INT : TYPE_BOOL,
                           next_symbol++, scope, n->a->line, n->a->col, 1, symbols};
             symbols = s;
+            ++symbol_count;
         }
         n->a->symbol_id = s->id;
         n->a->type = s->type;
@@ -165,13 +172,34 @@ static void statements(Node *list)
 
 int semantic_check(Node *root)
 {
+    semantic_clear();
     symbols = NULL;
-    scope = next_scope = next_symbol = errors = 0;
+    scope = next_scope = next_symbol = errors = symbol_count = 0;
     if (root) statements(root->a);
+    return errors;
+}
+
+int semantic_symbol_count(void)
+{
+    return symbol_count;
+}
+
+const SemanticSymbol *semantic_symbol_at(int index)
+{
+    static SemanticSymbol result;
+    if (index < 0 || index >= symbol_count) return NULL;
+    Symbol *s = symbols;
+    for (int i = symbol_count - index - 1; i > 0; --i) s = s->next;
+    result = (SemanticSymbol){s->id, s->name, s->type, s->scope, s->line};
+    return &result;
+}
+
+void semantic_clear(void)
+{
     while (symbols) {
         Symbol *next = symbols->next;
         free(symbols);
         symbols = next;
     }
-    return errors;
+    symbol_count = 0;
 }

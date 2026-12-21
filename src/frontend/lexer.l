@@ -1,6 +1,7 @@
 %option noyywrap noinput nounput
 %{
 #include "ast.h"
+#include "diag.h"
 #include "parser.tab.h"
 #include <errno.h>
 #include <limits.h>
@@ -39,6 +40,7 @@ static void track_location(void)
 static void lexical_error(const char *message)
 {
     ++lexical_errors;
+    diag_add("LEX", yylloc.first_line, "%s", message);
     fprintf(stderr, "Lexical error at %d:%d: %s\n",
             yylloc.first_line, yylloc.first_column, message);
 }

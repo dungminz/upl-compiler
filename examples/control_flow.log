@@ -1,0 +1,36 @@
+{
+  "source": "control_flow.upl",
+  "status": "success",
+  "errors": [],
+  "symbols": [
+    {"id": "v1", "name": "x", "type": "int", "scope": "S0", "line": 2},
+    {"id": "v2", "name": "x", "type": "int", "scope": "S1", "line": 3},
+    {"id": "v3", "name": "i", "type": "int", "scope": "S4", "line": 5}
+  ],
+  "tac": [
+    ["ASSIGN", 1, null, "v1"],
+    ["GT", "v1", 0, "t1"],
+    ["IFFALSE", "t1", null, "L0"],
+    ["ASSIGN", 2, null, "v2"],
+    ["PRINT", "v2", null, null],
+    ["GOTO", null, null, "L1"],
+    ["LABEL", null, null, "L0"],
+    ["PRINT", "v1", null, null],
+    ["LABEL", null, null, "L1"],
+    ["LABEL", null, null, "L2"],
+    ["ADD", "v1", 1, "t2"],
+    ["ASSIGN", "t2", null, "v1"],
+    ["GT", 3, "v1", "t3"],
+    ["IF", "t3", null, "L2"],
+    ["ASSIGN", 0, null, "v3"],
+    ["LABEL", null, null, "L3"],
+    ["GT", 3, "v3", "t4"],
+    ["IFFALSE", "t4", null, "L4"],
+    ["PRINT", "v3", null, null],
+    ["ADD", "v3", 1, "t5"],
+    ["ASSIGN", "t5", null, "v3"],
+    ["GOTO", null, null, "L3"],
+    ["LABEL", null, null, "L4"],
+    ["PRINT", "v1", null, null]
+  ]
+}

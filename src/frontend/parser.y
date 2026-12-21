@@ -1,5 +1,6 @@
 %{
 #include "ast.h"
+#include "diag.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -122,6 +123,7 @@ factor: ID { $$ = idnode($1, @1.first_line, @1.first_column); }
 void yyerror(const char *s)
 {
     ++syntax_errors;
+    diag_add("SYN", yylloc.first_line, "%s", s);
     fprintf(stderr, "Syntax error at %d:%d: %s\n",
             yylloc.first_line, yylloc.first_column, s);
 }

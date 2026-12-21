@@ -1,13 +1,9 @@
-data/
+requirement
 docs
 .DS_Store
 upl
 upl.dSYM/
 build/
-*.class
-*.j
-*.tac
-!examples/*
 parser.tab.c
 parser.tab.h
 lex.yy.c

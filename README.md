@@ -19,32 +19,10 @@ Trình biên dịch UPL. Chương trình viết bằng C, Flex và Bison phân t
 Chạy từ thư mục gốc của dự án:
 
 ```sh
-./run.sh examples/control_flow.upl
-```
-
-Có thể chỉ tạo các file đầu ra, không thực thi:
-
-```sh
-./run.sh --build examples/control_flow.upl output
-```
-
-
-## Dùng compiler trực tiếp
-
-```sh
 make
-./upl --check examples/control_flow.upl
-./upl --tac examples/control_flow.upl > examples/control_flow.tac
-./upl --jasmin examples/control_flow.upl > examples/UplMain.j
-jasmin -d examples examples/UplMain.j
-java -cp examples UplMain
+./upl examples/control_flow.upl
+java -cp examples control_flow
 ```
-
-| Chế độ | Kết quả |
-| --- | --- |
-| `--check` | Kiểm tra từ vựng, cú pháp và ngữ nghĩa; in tổng số lỗi ra stdout. |
-| `--tac` | In TAC ra stdout khi chương trình hợp lệ. |
-| `--jasmin` | In mã Jasmin cho class `UplMain` ra stdout khi chương trình hợp lệ. |
 
 
 ## Ngôn ngữ UPL được hỗ trợ
@@ -57,12 +35,12 @@ Ví dụ hoàn chỉnh nằm ở [`examples/control_flow.upl`](examples/control_
 
 | Đường dẫn | Vai trò |
 | --- | --- |
+| `src/common/` | Diagnostics dùng chung giữa frontend và compiler. |
 | `src/frontend/` | Lexer, parser, AST và kiểm tra ngữ nghĩa. |
 | `src/ir/` | Biểu diễn quadruple và sinh TAC. |
 | `src/backend/` | Dịch TAC sang Jasmin. |
-| `src/main.c` | Điều phối các chế độ CLI. |
+| `src/main.c` | Điều phối quá trình biên dịch. |
 | `tests/` | Chương trình hợp lệ, ca lỗi và kiểm thử JVM. |
-| `run.sh` | Build, lắp ráp class và tùy chọn chạy trên JVM. |
 
 ## Kiểm thử và dọn dẹp
 
