@@ -1,36 +1,72 @@
-# UPL Compiler — Assignment 02
+# UPL Compiler
 
-Compiler UPL viết bằng C, Flex và Bison. Hoàn thành Requirement 1–3: kiểm tra ngữ nghĩa, TAC và sinh Java bytecode qua Jasmin.
+Trình biên dịch UPL. Chương trình viết bằng C, Flex và Bison phân tích từ vựng, cú pháp và ngữ nghĩa; sinh mã trung gian ba địa chỉ (TAC); sau đó dịch TAC sang Jasmin để tạo Java bytecode chạy trên JVM.
 
-## Cấu trúc
+## Yêu cầu môi trường
 
-| Đường dẫn | Nội dung |
+| Công cụ | Dùng cho |
 | --- | --- |
-| `src/frontend/` | Lexer, parser, AST, bảng ký hiệu và kiểm tra ngữ nghĩa |
-| `src/ir/` | Quadruple và sinh TAC |
-| `src/backend/` | Chuyển TAC thành mã Jasmin |
-| `src/main.c` | Luồng biên dịch và CLI |
-| `tests/` | Ca hợp lệ và ca lỗi |
-| `examples/` | Chương trình UPL mẫu |
-| `build.sh` | Biên dịch UPL thành Java `.class` |
+| GCC | Biên dịch compiler C `upl`. |
+| Make | Chạy các bước build trong `Makefile`. |
+| Flex | Sinh lexer từ `src/frontend/lexer.l`. |
+| Bison | Sinh parser từ `src/frontend/parser.y`. |
+| Java | Chạy bytecode trên JVM. |
+| Jasmin Assembler (`jasmin`) | Lắp ráp mã `.j` thành file `.class`. |
 
-## Build và chạy
 
-Cần GCC, Flex, Bison, Make, Java và Jasmin Assembler (`jasmin` trong PATH).
+## Bắt đầu nhanh
+
+Chạy từ thư mục gốc của dự án:
 
 ```sh
-./build.sh examples/control_flow.upl
-./upl examples/control_flow.upl
-java -cp . control_flow
-sh tests/run.sh
-sh tests/jvm/run.sh
-make clean
+./run.sh examples/control_flow.upl
 ```
 
-`build.sh file.upl [output-dir]` tạo `.class` cùng tên với file nguồn; thư mục mặc định là thư mục hiện tại. Chạy `upl file.upl` sẽ luôn ghi `.tac` và `.j` vào `build/`. `make clean` xóa compiler, thư mục `build/` và file `.class` ở thư mục gốc. Lỗi được in lên stderr. Exit code: `0` thành công, `1` có lỗi từ vựng/cú pháp/ngữ nghĩa, `2` lỗi tham số hoặc ghi output.
+Có thể chỉ tạo các file đầu ra, không thực thi:
 
-## Trạng thái yêu cầu
+```sh
+./run.sh --build examples/control_flow.upl output
+```
 
-- **Requirement 1:** Bảng ký hiệu lưu tên, kiểu, scope, vị trí khai báo. Kiểm tra khai báo trước khi dùng, khai báo trùng scope, kiểu của phép toán, gán, điều kiện và `print`; tiếp tục báo nhiều lỗi ngữ nghĩa.
-- **Requirement 2:** TAC nội bộ dạng quadruple, có toán hạng mang kiểu và mã biến riêng. Hỗ trợ khai báo, gán, phép toán, nhãn, nhảy, nhảy theo điều kiện và `print`; mỗi lần chạy compiler đều ghi TAC vào `build/`.
-- **Requirement 3:** Backend đọc quadruple và ghi mã Jasmin để assembler tạo `.class`. Biến và temporary được ánh xạ vào local slot riêng; hỗ trợ `int`, `bool`, nhánh, vòng lặp và `print`.
+
+## Dùng compiler trực tiếp
+
+```sh
+make
+./upl --check examples/control_flow.upl
+./upl --tac examples/control_flow.upl > examples/control_flow.tac
+./upl --jasmin examples/control_flow.upl > examples/UplMain.j
+jasmin -d examples examples/UplMain.j
+java -cp examples UplMain
+```
+
+| Chế độ | Kết quả |
+| --- | --- |
+| `--check` | Kiểm tra từ vựng, cú pháp và ngữ nghĩa; in tổng số lỗi ra stdout. |
+| `--tac` | In TAC ra stdout khi chương trình hợp lệ. |
+| `--jasmin` | In mã Jasmin cho class `UplMain` ra stdout khi chương trình hợp lệ. |
+
+
+## Ngôn ngữ UPL được hỗ trợ
+
+Chương trình nằm trong `begin ... end`. UPL có hai kiểu `int` và `bool`, khai báo biến, gán, `print`, khối `{ ... }`, `if ... then ... else`, `do ... while` và `for`. Biểu thức hỗ trợ `+`, `*`, `>`, `>=`, `==` và dấu ngoặc. Biến phải được khai báo trước khi dùng; có thể khai báo lại tên ở scope con nhưng không được trùng trong cùng scope. Biến chưa gán có giá trị mặc định `0` (`int`) hoặc `false` (`bool`).
+
+Ví dụ hoàn chỉnh nằm ở [`examples/control_flow.upl`](examples/control_flow.upl).
+
+## Cấu trúc dự án
+
+| Đường dẫn | Vai trò |
+| --- | --- |
+| `src/frontend/` | Lexer, parser, AST và kiểm tra ngữ nghĩa. |
+| `src/ir/` | Biểu diễn quadruple và sinh TAC. |
+| `src/backend/` | Dịch TAC sang Jasmin. |
+| `src/main.c` | Điều phối các chế độ CLI. |
+| `tests/` | Chương trình hợp lệ, ca lỗi và kiểm thử JVM. |
+| `run.sh` | Build, lắp ráp class và tùy chọn chạy trên JVM. |
+
+## Kiểm thử và dọn dẹp
+
+```sh
+sh tests/run.sh
+make clean
+```
