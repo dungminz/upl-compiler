@@ -1,0 +1,26 @@
+Program(UPL) @1:1
+  Declaration(int) @2:3
+    Identifier(productfirst) @2:7
+    BinaryOp(+) @2:24
+      Integer(2) @2:22
+      BinaryOp(*) @2:28
+        Integer(3) @2:26
+        Integer(4) @2:30
+  Declaration(int) @3:3
+    Identifier(groupedfirst) @3:7
+    BinaryOp(*) @3:30
+      BinaryOp(+) @3:25
+        Integer(2) @3:23
+        Integer(3) @3:27
+      Integer(4) @3:32
+  Declaration(bool) @4:3
+    Identifier(equal) @4:8
+    BinaryOp(==) @4:29
+      Identifier(productfirst) @4:16
+      Identifier(groupedfirst) @4:32
+  Print @5:3
+    Identifier(productfirst) @5:9
+  Print @6:3
+    Identifier(groupedfirst) @6:9
+  Print @7:3
+    Identifier(equal) @7:9

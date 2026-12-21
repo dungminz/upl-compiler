@@ -1,0 +1,4 @@
+Semantic error at 2:9: variable 'early' is not declared
+Semantic error at 3:3: variable 'early' is not declared
+Semantic error at 4:15: variable 'early' is not declared
+Summary: 0 lexical error(s), 0 syntax error(s), 3 semantic error(s)

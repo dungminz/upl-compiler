@@ -1,0 +1,6 @@
+Semantic error at 3:9: variable 'hidden' is not declared
+Semantic error at 4:57: variable 'branchonly' is not declared
+Semantic error at 5:9: variable 'branchonly' is not declared
+Semantic error at 7:9: variable 'looponly' is not declared
+Semantic error at 8:41: variable 'bodyonly' is not declared
+Summary: 0 lexical error(s), 0 syntax error(s), 5 semantic error(s)

@@ -1,8 +1,0 @@
-begin
- int x=1;
- bool x;
- y=x;
- print(z);
- { int x=2; print(x); }
- print(x);
-end

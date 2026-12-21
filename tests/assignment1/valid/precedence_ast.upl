@@ -1,0 +1,8 @@
+begin
+  int productfirst = 2 + 3 * 4;
+  int groupedfirst = (2 + 3) * 4;
+  bool equal = productfirst == groupedfirst;
+  print(productfirst);
+  print(groupedfirst);
+  print(equal);
+end

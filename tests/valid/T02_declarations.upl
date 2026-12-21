@@ -1,5 +1,0 @@
-begin
- int x;
- int y=x+1;
- bool ok;
-end

@@ -1,0 +1,9 @@
+begin
+  print(0);
+  print(5);
+  print(127);
+  print(128);
+  print(32767);
+  print(32768);
+  print(2147483647);
+end

@@ -1,0 +1,14 @@
+begin
+  int x = 2 + 3 * 4;
+  int y = (2 + 3) * 4;
+  bool gt = x > y;
+  bool ge = x >= 14;
+  bool same = x == 14;
+  bool boolequal = gt == ge;
+  print(x);
+  print(y);
+  print(gt);
+  print(ge);
+  print(same);
+  print(boolequal);
+end

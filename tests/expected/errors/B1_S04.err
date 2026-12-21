@@ -1,0 +1,4 @@
+Syntax error at 3:3: syntax error
+Syntax error at 4:3: syntax error
+Syntax error at 4:17: syntax error
+Summary: 0 lexical error(s), 3 syntax error(s), 0 semantic error(s)

@@ -1,0 +1,6 @@
+begin
+  int number = 1;
+  if (number) then { }
+  do { } while (number);
+  for (; number; ) { }
+end

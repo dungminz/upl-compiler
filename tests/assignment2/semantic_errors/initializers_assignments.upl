@@ -1,0 +1,6 @@
+begin
+  int number = 1 == 1;
+  bool flag = 1;
+  number = flag;
+  flag = number;
+end

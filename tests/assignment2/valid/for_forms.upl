@@ -1,0 +1,11 @@
+begin
+  int outer = 50;
+  for (int i = 0; 3 > i; i = i + 1) {
+    print(i);
+    int i = 9;
+    print(i);
+  }
+  for (int j = 0; 0 > j; j = j + 1) { print(99); }
+  for (outer = 0; 2 > outer; outer = outer + 1) { print(outer); }
+  print(outer);
+end

@@ -1,0 +1,3 @@
+Lexical error at 3:3: unterminated block comment
+Syntax error at 3:3: syntax error
+Summary: 1 lexical error(s), 1 syntax error(s), 0 semantic error(s)

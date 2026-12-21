@@ -1,0 +1,6 @@
+begin
+  print(early);
+  early = 1;
+  int later = early;
+  int early = 2;
+end

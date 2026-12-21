@@ -1,0 +1,26 @@
+decl int x@0
+t0 = 3 * 4
+t1 = 2 + t0
+x@0 = t1
+decl int y@1
+t2 = 2 + 3
+t3 = t2 * 4
+y@1 = t3
+decl bool gt@2
+t4 = x@0 > y@1
+gt@2 = t4
+decl bool ge@3
+t5 = x@0 >= 14
+ge@3 = t5
+decl bool same@4
+t6 = x@0 == 14
+same@4 = t6
+decl bool boolequal@5
+t7 = gt@2 == ge@3
+boolequal@5 = t7
+print x@0
+print y@1
+print gt@2
+print ge@3
+print same@4
+print boolequal@5

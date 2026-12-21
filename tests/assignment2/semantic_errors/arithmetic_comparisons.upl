@@ -1,0 +1,8 @@
+begin
+  bool flag = 1 == 1;
+  print(flag + 1);
+  print(1 * flag);
+  print(flag > 1);
+  print(1 >= flag);
+  print(flag == 1);
+end

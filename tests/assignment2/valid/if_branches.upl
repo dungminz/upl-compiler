@@ -1,0 +1,11 @@
+begin
+  bool yes = 1 == 1;
+  bool no = 1 == 2;
+  if (yes) then { print(10); } else { print(99); }
+  if (no) then { print(99); } else { print(20); }
+  if (no) then { print(98); }
+  if (yes) then {
+    if (no) then { print(97); } else { print(30); }
+  }
+  print(40);
+end

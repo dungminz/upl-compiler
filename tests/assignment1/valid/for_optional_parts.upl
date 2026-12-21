@@ -1,0 +1,5 @@
+begin
+  int i = 0;
+  for (; 2 > i; ) { i = i + 1; }
+  for (i = 0; ; i = i + 1) { print(i); }
+end

@@ -1,0 +1,6 @@
+begin
+  int value = 1
+  print(value)
+  if (value > 0 then { print(value); }
+  print(2);
+end

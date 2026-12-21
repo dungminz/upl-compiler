@@ -1,0 +1,12 @@
+begin
+  int total = 0;
+  for (int i = 0; 3 > i; i = i + 1) {
+    int j = 0;
+    do {
+      if (i == j) then { total = total + 10; }
+      else { total = total + 1; }
+      j = j + 1;
+    } while (2 > j);
+  }
+  print(total);
+end

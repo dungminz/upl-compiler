@@ -1,0 +1,6 @@
+begin
+  int count = 0;
+  do { count = count + 1; print(count); } while (3 > count);
+  do { count = count + 10; } while (0 > 1);
+  print(count);
+end

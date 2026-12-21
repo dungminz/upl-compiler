@@ -1,0 +1,8 @@
+Semantic error at 3:7: duplicate declaration of 'x' (previously declared at 2:7)
+Semantic error at 4:3: variable 'unknown' is not declared
+Semantic error at 4:13: variable 'missing' is not declared
+Semantic error at 5:15: initializer requires bool (got int)
+Semantic error at 6:7: if condition requires bool (got int)
+Semantic error at 6:23: variable 'hidden' is not declared
+Semantic error at 7:9: variable 'also' is not declared
+Summary: 0 lexical error(s), 0 syntax error(s), 7 semantic error(s)

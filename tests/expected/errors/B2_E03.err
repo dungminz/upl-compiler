@@ -1,0 +1,5 @@
+Semantic error at 2:18: initializer requires int (got bool)
+Semantic error at 3:15: initializer requires bool (got int)
+Semantic error at 4:12: assignment requires int (got bool)
+Semantic error at 5:10: assignment requires bool (got int)
+Summary: 0 lexical error(s), 0 syntax error(s), 4 semantic error(s)

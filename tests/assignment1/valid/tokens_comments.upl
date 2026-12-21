@@ -1,0 +1,9 @@
+begin
+  // Keywords, identifiers with a numeric suffix, and both comment forms.
+  int item12 = 2;
+  bool ready;
+  /* A block comment
+     may span lines. */
+  ready = item12 >= 2;
+  print(ready);
+end

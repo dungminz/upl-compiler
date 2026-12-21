@@ -1,0 +1,9 @@
+begin
+  int duplicate = 1;
+  bool duplicate;
+  {
+    int nested = 0;
+    int nested;
+  }
+  { bool duplicate = 1 == 1; print(duplicate); }
+end

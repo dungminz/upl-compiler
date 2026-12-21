@@ -1,0 +1,30 @@
+decl bool yes@0
+t0 = 1 == 1
+yes@0 = t0
+decl bool no@1
+t1 = 1 == 2
+no@1 = t1
+ifFalse yes@0 goto L0
+print 10
+goto L1
+L0:
+print 99
+L1:
+ifFalse no@1 goto L2
+print 99
+goto L3
+L2:
+print 20
+L3:
+ifFalse no@1 goto L4
+print 98
+L4:
+ifFalse yes@0 goto L5
+ifFalse no@1 goto L6
+print 97
+goto L7
+L6:
+print 30
+L7:
+L5:
+print 40

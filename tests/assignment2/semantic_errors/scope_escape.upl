@@ -1,0 +1,9 @@
+begin
+  { int hidden = 1; }
+  print(hidden);
+  if (1 == 1) then { int branchonly = 2; } else { print(branchonly); }
+  print(branchonly);
+  for (int looponly = 0; 1 > looponly; looponly = looponly + 1) { }
+  print(looponly);
+  do { bool bodyonly = 1 == 1; } while (bodyonly);
+end

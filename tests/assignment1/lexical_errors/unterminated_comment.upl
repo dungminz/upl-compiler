@@ -1,0 +1,4 @@
+begin
+  int value = 1;
+  /* comment never closes
+end

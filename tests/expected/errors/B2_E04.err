@@ -1,0 +1,6 @@
+Semantic error at 3:14: '+' requires int operands (got bool and int)
+Semantic error at 4:11: '*' requires int operands (got int and bool)
+Semantic error at 5:14: '>' requires int operands (got bool and int)
+Semantic error at 6:11: '>=' requires int operands (got int and bool)
+Semantic error at 7:14: '==' requires operands of the same type (got bool and int)
+Summary: 0 lexical error(s), 0 syntax error(s), 5 semantic error(s)
